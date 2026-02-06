@@ -1,0 +1,14 @@
+{
+  "backend/main.mo": "Defines an empty Motoko actor with no exposed methods.",
+  "feature_evidence.json": "Lists implemented Valentine UI features, associated files, components, and test IDs.",
+  "frontend-file-summaries.txt": "Provides short descriptions of key frontend files including App.tsx, index.css, and Tailwind config.",
+  "frontend/index.css": "Configures Tailwind base styles and OKLCH color variables for UI theming with light/dark modes.",
+  "frontend/index.html": "HTML entry point loading the React app and mounting it in a root div.",
+  "frontend/src/App.tsx": "React component rendering the Valentine UI with an evasive No button and a Yes-triggered success screen showing a meme.",
+  "frontend/src/hooks/useActor.ts": "React hook that creates and manages a backend actor instance tied to Internet Identity authentication.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides Internet Identity context, login handling, identity loading, and an authentication provider.",
+  "frontend/src/index.css": "Tailwind-based stylesheet defining romantic color tokens, dark mode variants, typography, and float animations.",
+  "frontend/src/main.tsx": "Bootstraps the React app with QueryClient, Internet Identity provider, and global styles.",
+  "frontend/tailwind.config.js": "Configures Tailwind with dark mode, custom color palette, container settings, animations, and plugin imports.",
+  "project_state.json": "Defines the project’s state, features, requirements, and metadata for a romantic Valentine proposal web page with an evasive No button and a Good choice meme."
+}

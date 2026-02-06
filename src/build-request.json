@@ -1,0 +1,107 @@
+{
+  "kind": "build_request",
+  "title": "Romantic Valentine proposal page with evasive No button and Good choice meme",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-page, mobile-friendly Valentine proposal UI that asks: \"Will you be my Valentine?\" and shows exactly two options: \"Yes\" and \"No\", using a romantic pink-and-white theme.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an interactive web page as a surprise for my girlfriend. The page should be simple, romantic-themed, and have only one purpose: to ask her to be my Valentine.",
+          "There should be two options: Yes or No.",
+          "The page should be themed romantically with a pink and white color scheme"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On first load, the page shows the question \"Will you be my Valentine?\" and two buttons/controls labeled \"Yes\" and \"No\".",
+        "The UI uses a consistent pink-and-white romantic theme (background, typography, buttons) and remains readable on small mobile screens.",
+        "Layout is responsive and usable in Android Chrome (no horizontal scrolling, buttons remain tappable)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement an evasive \"No\" interaction: when the user attempts to hover over or approach the \"No\" option with a cursor, it moves to a new position so it cannot be clicked; on touch devices, ensure the \"No\" option evasively repositions when the user attempts to tap it.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "When she hovers her cursor over No, it should move away so she cannot click it, forcing her to click only on Yes.",
+          "so that I can easily run it on my android phone using Chrome."
+        ]
+      },
+      "acceptanceCriteria": [
+        "On desktop, moving the cursor onto/near the \"No\" control causes it to reposition away before it can be clicked.",
+        "On mobile/touch, attempting to tap the \"No\" control causes it to reposition (or otherwise prevents the tap from succeeding) without breaking the page layout.",
+        "The \"No\" control always remains visible within the viewport (it should not move off-screen)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "When the user clicks \"Yes\", transition the UI to a success state that displays a meme image containing the text \"Good choice\".",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "When she clicks Yes, show her a meme image telling her \"Good choice\"."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking \"Yes\" switches the view to show a meme image with the words \"Good choice\" clearly visible.",
+        "After clicking \"Yes\", the initial Yes/No prompt is no longer the primary focus (e.g., replaced or hidden).",
+        "No backend calls are required for the interaction to work."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add the required generated meme image to the frontend as a static asset and render it from the frontend (do not serve it via the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "show her a meme image telling her \"Good choice\"."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The generated image file is placed under frontend/public/assets/generated/ and is referenced directly by the frontend.",
+        "The app builds and runs with the image displayed correctly in the \"Yes\" success state."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for all user-facing text.",
+    "Do not modify files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT.",
+    "Keep the app fully functional on Android Chrome (touch interactions supported)."
+  ],
+  "nonGoals": [
+    "Internet Identity authentication.",
+    "Any backend canister logic or persistent storage.",
+    "Additional pages/routes beyond the single Valentine prompt experience."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Romantic meme-style image with the words \"Good choice\" prominently visible, pink/white romantic vibe (good-choice-meme.dim_1024x1024.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-page-mobile-friendly-valentine-proposal-ui-that-asks-will-you-be-my-valentine-and-shows-exactly-two-options-yes-and-no-using-a-romantic-pink-and-white-theme",
+      "featureTitle": "Create a single-page, mobile-friendly Valentine proposal UI that asks: \"Will you be my Valentine?\" and shows exactly two options: \"Yes\" and \"No\", using a romantic pink-and-white theme.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-evasive-no-interaction-when-the-user-attempts-to-hover-over-or-approach-the-no-option-with-a-cursor-it-moves-to-a-new-position-so-it-cannot-be-clicked-on-touch-devices-ensure-the-no-option-evasively-repositions-when-the-user-attempts-to-tap-it",
+      "featureTitle": "Implement an evasive \"No\" interaction: when the user attempts to hover over or approach the \"No\" option with a cursor, it moves to a new position so it cannot be clicked; on touch devices, ensure the \"No\" option evasively repositions when the user attempts to tap it.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-when-the-user-clicks-yes-transition-the-ui-to-a-success-state-that-displays-a-meme-image-containing-the-text-good-choice",
+      "featureTitle": "When the user clicks \"Yes\", transition the UI to a success state that displays a meme image containing the text \"Good choice\".",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-required-generated-meme-image-to-the-frontend-as-a-static-asset-and-render-it-from-the-frontend-do-not-serve-it-via-the-backend",
+      "featureTitle": "Add the required generated meme image to the frontend as a static asset and render it from the frontend (do not serve it via the backend).",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

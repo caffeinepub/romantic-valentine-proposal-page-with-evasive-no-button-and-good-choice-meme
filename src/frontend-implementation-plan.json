@@ -1,0 +1,85 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Valentine proposal single-page UI with evasive No and Good choice meme",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a single-page, mobile-friendly Valentine prompt UI with exactly two options (Yes/No) using a pink-and-white romantic theme.",
+      "acceptanceCriteria": [
+        "On first load, the page shows the question \"Will you be my Valentine?\" and two buttons/controls labeled \"Yes\" and \"No\".",
+        "The UI uses a consistent pink-and-white romantic theme (background, typography, buttons) and remains readable on small mobile screens.",
+        "Layout is responsive and usable in Android Chrome (no horizontal scrolling, buttons remain tappable)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page Valentine prompt view with the question text and exactly two controls labeled \"Yes\" and \"No\"; use Tailwind for a pink/white romantic layout optimized for mobile (centered content, large tap targets, no horizontal overflow). Use the shadcn-ui Button component to provide consistent accessible button styling (Verify the component's usage instructions before implementing)."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the app renders the new single-page App component and remains a single-screen experience (no additional routes/pages introduced)."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add Tailwind directives and global theme styling tokens/overrides to achieve a consistent pink-and-white romantic look while keeping text contrast readable on mobile."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Make the \"No\" control evasive on both desktop (hover/approach) and mobile (tap attempt), while keeping it visible within the viewport.",
+      "acceptanceCriteria": [
+        "On desktop, moving the cursor onto/near the \"No\" control causes it to reposition away before it can be clicked.",
+        "On mobile/touch, attempting to tap the \"No\" control causes it to reposition (or otherwise prevents the tap from succeeding) without breaking the page layout.",
+        "The \"No\" control always remains visible within the viewport (it should not move off-screen)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Implement evasive positioning logic for the \"No\" control using pointer/mouse and touch-friendly handlers (e.g., onPointerEnter/onPointerMove and onPointerDown/onTouchStart) to relocate it within a bounded container so it stays fully visible on-screen; clamp positions to viewport/container bounds and prevent layout shifts (e.g., use an absolute-positioned \"No\" within a relatively positioned region)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "On clicking \"Yes\", transition to a success state showing a \"Good choice\" meme image, without any backend calls.",
+      "acceptanceCriteria": [
+        "Clicking \"Yes\" switches the view to show a meme image with the words \"Good choice\" clearly visible.",
+        "After clicking \"Yes\", the initial Yes/No prompt is no longer the primary focus (e.g., replaced or hidden).",
+        "No backend calls are required for the interaction to work."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add local UI state to switch from the prompt to a success view when \"Yes\" is clicked; render the meme image and hide/replace the initial prompt so it is no longer the primary focus; keep the flow fully frontend-only."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add the required generated meme image as a static frontend asset and render it from the frontend (no backend serving).",
+      "acceptanceCriteria": [
+        "The generated image file is placed under frontend/public/assets/generated/ and is referenced directly by the frontend.",
+        "The app builds and runs with the image displayed correctly in the \"Yes\" success state."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/good-choice-meme.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated static meme image asset at frontend/public/assets/generated/good-choice-meme.dim_1024x1024.png."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Reference and render the static image from frontend/public/assets/generated/good-choice-meme.dim_1024x1024.png in the \"Yes\" success state, ensuring it scales responsively on mobile (no overflow) and remains readable."
+        }
+      ]
+    }
+  ]
+}
